@@ -1,0 +1,50 @@
+############## The train & val & test set root ##############
+train_file: ["E:/shujujichuli/vg/anno/train_.json"]
+val_file: "E:/shujujichuli/vg/anno/val.json"
+test_file: "E:/shujujichuli/vg/anno/test.json"
+image_root: "E:/shujujichuli/vg/imgs"
+
+############## Vision encoder setting ##############
+vision_config: "configs/config_swinT_224.json"
+resnet_ckpt: ""
+finetune_conv: False
+use_swin: True
+image_res: 224
+patch_size: 4
+
+############## Text encoder setting ##############
+text_config: "configs/config_bert.json"
+text_encoder: "E:/shujujichuli/PIR-pytorch/data/bert-base-uncased"
+
+################ Training setting ################
+batch_size_train: 16
+batch_size_test: 32
+batch_size_test_text: 32
+max_tokens: 64
+embed_dim: 512
+temp1: 0.05
+temp2: 0.05
+k_test: 256
+is_baseline: True # 启用baseline模式
+
+############## Other Settings ##############
+optimizer: { opt: adamW, lr: 3e-5, weight_decay: 0.01, lr_mult: 2 }
+schedular: { sched: linear, lr: 3e-5, epochs: 30, num_warmup_steps: 0.15 }
+
+################ Model setting ########################################################################################
+#== 1. Representation Alignment, RA (baseline禁用)                                                                 ####
+use_affil_loss: False # 禁用RA相关损失
+use_triplet_loss: False
+center_factor: 1.5
+
+#== 2. Vision Instruction Representation, VIR (baseline禁用)                                                        ####
+filter_size: 20
+instru_num: 0 # 禁用VIR模块（设置为0）
+
+#== 3. Language Cycle Attention, LCA (baseline禁用)                                                                ####
+cycle_num: 0 # 禁用LCA模块（设置为0）
+
+#== 4. 无需修改（因增强模块已禁用，参数不生效）                                                                    ####
+dropout_r: 0.2
+head: 8
+########################################################################################################################

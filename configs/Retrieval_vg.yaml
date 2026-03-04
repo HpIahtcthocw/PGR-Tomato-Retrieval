@@ -1,0 +1,50 @@
+############## The train & val & test set root ##############
+train_file: ["E:/shujujichuli/vg/anno/train_.json"]
+val_file: "E:/shujujichuli/vg/anno/val.json"
+test_file: "E:/shujujichuli/vg/anno/test.json"
+image_root: "E:/shujujichuli/vg/imgs"
+
+############## Vision encoder setting ##############
+vision_config: "configs/config_swinT_224.json"
+resnet_ckpt: ""
+finetune_conv: False
+use_swin: True
+image_res: 224
+patch_size: 4
+
+############## Text encoder setting ##############
+text_config: "configs/config_bert.json"
+text_encoder: "E:/shujujichuli/PIR-pytorch/data/bert-base-uncased"
+
+################ Training setting ################
+batch_size_train: 16
+batch_size_test: 32
+batch_size_test_text: 32
+max_tokens: 64
+embed_dim: 512
+temp1: 0.05
+temp2: 0.05
+k_test: 256
+is_baseline: False
+
+############## Other Settings ##############
+optimizer: { opt: adamW, lr: 3e-5, weight_decay: 0.01, lr_mult: 2 }
+schedular: { sched: linear, lr: 3e-5, epochs: 30, num_warmup_steps: 0.15 }
+
+################ Model setting ########################################################################################
+#== 1. Representation Alignment, RA                                                                                 ####
+use_affil_loss: False # 关闭RA模块的关联损失
+use_triplet_loss: False # 关闭RA模块的三元组损失
+center_factor: 1.5
+
+#== 2. Vision Instruction Representation, VIR                                                                       ####
+filter_size: 20 # 启用VIR
+instru_num: 3 # 启用VIR
+
+#== 3. Language Cycle Attention,  LCA                                                                               ####
+cycle_num: 3 # 启用LCA
+
+#== 4. the SA & CA parameter (include VIR and LCA Module)                                                           ####
+dropout_r: 0.2
+head: 8
+########################################################################################################################
